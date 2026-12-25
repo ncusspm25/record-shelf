@@ -1321,12 +1321,13 @@ mark {
    -------------------------------------------------------------
    ⚠ 這個檔案是 tools/csv2tracks.js 從「My Spotify.csv」自動產生的。
      重跑腳本會覆蓋掉你手改的內容。要保留手改，請改 tools/csv2tracks.js
-     裡的 OVERRIDES / FUNK / CLASSIC 名單，再重跑：
+     裡的 OVERRIDES / FUNK / CLASSIC 名單；要加 CSV 以外的歌，放 data/extra.js。
+     改完重跑：
 
          node tools/csv2tracks.js
 
    分類是機械判斷的（ISRC 國碼 + 年份 + 藝人名單），一定有分錯的。
-   看到分錯的直接改這裡的 category 就好，或加進腳本的 OVERRIDES。
+   看到分錯的，把那首加進腳本的 OVERRIDES。
 
    自動匯入的歌沒有 year：ISRC 帶的是「登錄年」，重發行的老歌會失真，
    與其顯示錯的年份不如不顯示。精選那幾首的年份是手動確認過的。
@@ -5822,9 +5823,9 @@ const I18N = {
     "foot.sub":       "用 Spotify 跟 YouTube Music 聽。歌單長期施工中。",
 
     "add.title":      "新增一首歌",
-    "add.hint":       "加進來的歌會先存在這台電腦的瀏覽器裡。想永久保存、讓朋友也看得到，按下面的<b>「匯出成 JSON」</b>，貼進 <code>data/tracks.js</code> 就好。",
+    "add.hint":       "加進來的歌會先存在這台電腦的瀏覽器裡。想永久保存、讓朋友也看得到，按下面的<b>「匯出成 JSON」</b>，貼進 <code>data/extra.js</code> 再重新發佈就好。",
     "exp.title":      "匯出你在網站上新增的歌",
-    "exp.hint":       "把下面整段複製，貼到 <code>data/tracks.js</code> 的 <code>tracks: [</code> 後面，存檔即可永久保存。",
+    "exp.hint":       "把下面整段複製，貼到 <code>data/extra.js</code> 的 <code>[</code> 後面，存檔後重新發佈。",
 
     "f.title":        "歌名 *",
     "f.artist":       "藝人 *",
@@ -5844,13 +5845,13 @@ const I18N = {
     "toast.copied":   "已複製這首歌 🎧",
     "toast.share":    "已複製分享網址，貼給朋友吧",
     "toast.noTrack":  "這首歌已經不在架上了",
-    "toast.export":   "已複製，貼進 data/tracks.js 吧",
+    "toast.export":   "已複製，貼進 data/extra.js 吧",
     "toast.noLocal":  "本機沒有新增的歌",
     "toast.cleared":  "已清空本機新增的歌",
     "toast.quota":    "瀏覽器存不下，記得匯出 JSON",
     "toast.copyFail": "複製失敗，請手動選取",
-    "confirm.clear":  "確定要清掉本機新增的 {n} 首歌？\n（data/tracks.js 裡的不受影響）",
-    "exp.none":       "// 目前沒有在網站上新增的歌。\n// 直接編輯 data/tracks.js 也可以。",
+    "confirm.clear":  "確定要清掉本機新增的 {n} 首歌？\n（已經上架的不受影響）",
+    "exp.none":       "// 目前沒有在網站上新增的歌。\n// 直接編輯 data/extra.js 也可以。",
   },
 
   en: {
@@ -5902,9 +5903,9 @@ const I18N = {
     "foot.sub":       "Played on Spotify and YouTube Music. Permanently under construction.",
 
     "add.title":      "Add a track",
-    "add.hint":       "Tracks you add here live in this browser only. To keep them for good — and let friends see them — hit <b>Export as JSON</b> below and paste the result into <code>data/tracks.js</code>.",
+    "add.hint":       "Tracks you add here live in this browser only. To keep them for good — and let friends see them — hit <b>Export as JSON</b> below and paste the result into <code>data/extra.js</code>, then publish again.",
     "exp.title":      "Export the tracks you added here",
-    "exp.hint":       "Copy the whole block below and paste it after <code>tracks: [</code> in <code>data/tracks.js</code>, then save.",
+    "exp.hint":       "Copy the whole block below and paste it after the <code>[</code> in <code>data/extra.js</code>, then publish again.",
 
     "f.title":        "Title *",
     "f.artist":       "Artist *",
@@ -5924,13 +5925,13 @@ const I18N = {
     "toast.copied":   "Track copied 🎧",
     "toast.share":    "Link copied — send it to a friend",
     "toast.noTrack":  "That track is no longer on the shelf",
-    "toast.export":   "Copied. Paste it into data/tracks.js",
+    "toast.export":   "Copied. Paste it into data/extra.js",
     "toast.noLocal":  "Nothing added locally",
     "toast.cleared":  "Local tracks cleared",
     "toast.quota":    "Browser storage is full — export the JSON",
     "toast.copyFail": "Copy failed, please select it manually",
-    "confirm.clear":  "Remove the {n} track(s) you added in this browser?\n(Nothing in data/tracks.js is touched.)",
-    "exp.none":       "// Nothing was added through the site yet.\n// You can also edit data/tracks.js directly.",
+    "confirm.clear":  "Remove the {n} track(s) you added in this browser?\n(Tracks already on the shelf are not touched.)",
+    "exp.none":       "// Nothing was added through the site yet.\n// You can also edit data/extra.js directly.",
   },
 };
 
